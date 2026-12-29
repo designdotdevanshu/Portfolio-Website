@@ -29,24 +29,27 @@ function App() {
   }, []);
 
   return (
-    <main className="wrapper">
-      <p className="eyebrow">
-        <span className="status-dot" aria-hidden="true" />
-        Portfolio in progress
-      </p>
-      <h1>
-        Good things take
-        <br />
-        <span className="heading-accent">a little time.</span>
-      </h1>
-      <p className="intro">
-        I’m Devanshu, a frontend developer. I’m building a new home for my work
-        and ideas, and it’ll be ready soon.
-      </p>
+    <main className="page">
+      <header className="site-header">
+        <a className="wordmark" href="mailto:design.devanshu@gmail.com">
+          Devanshu
+        </a>
+        <span className="role">Frontend developer</span>
+      </header>
 
-      <section className="countdown" aria-label="Countdown to January 10, 2027">
-        <p className="countdown-heading">Launching January 10, 2027</p>
-        <div className="countdown-grid" aria-live="off">
+      <section className="launch" aria-labelledby="launch-title">
+        <p className="section-label">Portfolio</p>
+        <h1 id="launch-title">A new portfolio is on its way.</h1>
+        <p className="launch-copy">
+          I’m currently building my portfolio. The site will be available on
+          January 10, 2027.
+        </p>
+
+        <div
+          className="countdown"
+          role="timer"
+          aria-label={`Time until launch: ${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds`}
+        >
           {countdownUnits.map(([label, value]) => (
             <div className="countdown-unit" key={label}>
               <span className="countdown-value">
@@ -58,43 +61,26 @@ function App() {
         </div>
       </section>
 
-      <div className="links">
-        <a
-          href="https://github.com/designdotdevanshu/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Explore my GitHub <span aria-hidden="true">↗</span>
-        </a>
-        <a href="mailto:design.devanshu@gmail.com">Get in touch</a>
-      </div>
-      <p className="social-links">
-        Find me on{" "}
-        <a
-          href="https://www.linkedin.com/in/designdotdevanshu/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          LinkedIn
-        </a>
-        ,{" "}
-        <a
-          href="https://twitter.com/design_devanshu/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Twitter
-        </a>{" "}
-        or{" "}
-        <a
-          href="https://instagram.com/designdotdevanshu/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Instagram
-        </a>
-        .
-      </p>
+      <footer className="site-footer">
+        <span>In the meantime</span>
+        <nav aria-label="Contact and social links">
+          <a href="mailto:design.devanshu@gmail.com">Email</a>
+          <a
+            href="https://github.com/designdotdevanshu/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/designdotdevanshu/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+        </nav>
+      </footer>
     </main>
   );
 }
