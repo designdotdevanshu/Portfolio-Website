@@ -1,134 +1,31 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: #20211f;
+  background: #f8f8f5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  font-optical-sizing: auto;
+  font-weight: 400;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
-
-h1 {
-  font-size: 2.5em;
-  font-weight: bold;
-  margin: 1em 0;
-}
-
-h2 {
-  font-size: 1.5em;
-  font-weight: bold;
-  margin: 1em 0;
-}
-
-h3 {
-  font-size: 1.2em;
-  font-weight: bold;
-  margin: 1em 0;
-}
-
-p {
-  font-size: 1em;
-  margin: 1em 0;
+  margin: 0;
 }
 
 a {
-  color: #646cff;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
-button {
-  background-color: #646cff;
-  border: none;
-  border-radius: 0.5em;
-  color: #fff;
-  cursor: pointer;
-  font-size: 1em;
-  font-weight: bold;
-  margin: 1em 0;
-  padding: 0.5em 1em;
-}
-
-button:hover {
-  background-color: #4c3aff;
-}
-
-button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-input {
-  border: 1px solid #ccc;
-  border-radius: 0.5em;
-  font-size: 1em;
-  margin: 1em 0;
-  padding: 0.5em 1em;
-}
-
-input:focus {
-  outline: none;
+a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #6c6e67;
+  outline-offset: 4px;
 }

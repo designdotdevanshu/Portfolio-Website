@@ -1,74 +1,87 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
-import { useEffect } from "react";
+
+const launchDate = new Date(2027, 0, 10).getTime();
+
+function getTimeLeft() {
+  const difference = Math.max(launchDate - Date.now(), 0);
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+}
 
 function App() {
-  const [days, setDays] = useState(0);
-  const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-
-  const deadline = "October, 08, 2024";
-
-  const calculateTimeLeft = () => {
-    const difference = Date.parse(deadline) - Date.now();
-
-    setDays(Math.floor(difference / (1000 * 60 * 60 * 24)));
-    setHours(Math.floor((difference / (1000 * 60 * 60)) % 24));
-    setMinutes(Math.floor((difference / 1000 / 60) % 60));
-    setSeconds(Math.floor((difference / 1000) % 60));
-  };
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
+  const countdownUnits = [
+    ["Days", timeLeft.days],
+    ["Hours", timeLeft.hours],
+    ["Minutes", timeLeft.minutes],
+    ["Seconds", timeLeft.seconds],
+  ];
 
   useEffect(() => {
-    const interval = setInterval(() => calculateTimeLeft(), 1000);
-    return () => {
-      clearInterval(interval);
-    };
-  }, [seconds]);
+    const intervalId = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    return () => clearInterval(intervalId);
+  }, []);
 
   return (
-    <>
-      <div className="wrapper">
-        <h1>
-          This site is under construction{" "}
-          <span role="img" aria-label="construction">
-            🚧
-          </span>
-        </h1>
-        <p>
-          I am Devanshu, a Frontend Developer. I am currently working on this site and
-          <h2>It will be live in</h2>
-          <div className="countdown">
-            <h2 className="countdown-time">
-              {days < 10 ? `0${days}` : days} : {hours < 10 ? `0${hours}` : hours} : {minutes < 10 ? `0${minutes}` : minutes} : {seconds < 10 ? `0${seconds}` : seconds}
-            </h2>
-            <p className="countdown-label">Days : Hours : Minutes : Seconds</p>
-          </div>
-          Meanwhile you can check out my{" "}
-          <a href="https://github.com/designdotdevanshu/" target="_blank" rel="noreferrer">
-            Github
+    <main className="page">
+      <header className="site-header">
+        <a className="wordmark" href="mailto:design.devanshu@gmail.com">
+          Devanshu
+        </a>
+        <span className="role">Frontend developer</span>
+      </header>
+
+      <section className="launch" aria-labelledby="launch-title">
+        <p className="section-label">Portfolio</p>
+        <h1 id="launch-title">A new portfolio is on its way.</h1>
+        <p className="launch-copy">
+          I’m currently building my portfolio. The site will be available on
+          January 10, 2027.
+        </p>
+
+        <div
+          className="countdown"
+          role="timer"
+          aria-label={`Time until launch: ${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, ${timeLeft.seconds} seconds`}
+        >
+          {countdownUnits.map(([label, value]) => (
+            <div className="countdown-unit" key={label}>
+              <span className="countdown-value">
+                {String(value).padStart(2, "0")}
+              </span>
+              <span className="countdown-label">{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <span>In the meantime</span>
+        <nav aria-label="Contact and social links">
+          <a href="mailto:design.devanshu@gmail.com">Email</a>
+          <a
+            href="https://github.com/designdotdevanshu/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
           </a>
-        </p>
-        <p>
-          If you want to contact me, you can do it through my email: <a href="mailto:design.devanshu@gmail.com">design.devanshu@gmail.com</a>
-        </p>
-        <p>
-          or you can find me on{" "}
-          <a href="https://www.linkedin.com/in/designdotdevanshu/" target="_blank" rel="noreferrer">
+          <a
+            href="https://www.linkedin.com/in/designdotdevanshu/"
+            target="_blank"
+            rel="noreferrer"
+          >
             LinkedIn
           </a>
-          ,{" "}
-          <a href="https://twitter.com/design_devanshu/" target="_blank" rel="noreferrer">
-            Twitter
-          </a>{" "}
-          and{" "}
-          <a href="https://instagram.com/designdotdevanshu/" target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-        </p>
-        <p></p>
-      </div>
-    </>
+        </nav>
+      </footer>
+    </main>
   );
 }
 
