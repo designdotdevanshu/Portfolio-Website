@@ -34,15 +34,14 @@ function App() {
         <a className="wordmark" href="mailto:design.devanshu@gmail.com">
           Devanshu
         </a>
-        <span className="role">Frontend developer</span>
       </header>
 
       <section className="launch" aria-labelledby="launch-title">
-        <p className="section-label">Portfolio</p>
-        <h1 id="launch-title">A new portfolio is on its way.</h1>
+        <p className="section-label">Portfolio launch · January 10, 2027</p>
+        <h1 id="launch-title">Selected work, in one place.</h1>
         <p className="launch-copy">
-          I’m currently building my portfolio. The site will be available on
-          January 10, 2027.
+          A new portfolio is taking shape, with projects and notes on the
+          process. It will be available January 10, 2027.
         </p>
 
         <div
@@ -62,7 +61,7 @@ function App() {
       </section>
 
       <footer className="site-footer">
-        <span>In the meantime</span>
+        <span>Get in touch</span>
         <nav aria-label="Contact and social links">
           <a href="mailto:design.devanshu@gmail.com">Email</a>
           <a

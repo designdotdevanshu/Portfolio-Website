@@ -6,6 +6,8 @@
   box-sizing: border-box;
   display: flex;
   min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
   width: min(100%, 1120px);
   flex-direction: column;
   justify-content: space-between;
@@ -28,7 +30,6 @@
   letter-spacing: -0.03em;
 }
 
-.role,
 .section-label,
 .site-footer > span {
   color: #777972;
@@ -37,7 +38,7 @@
 
 .launch {
   width: min(100%, 620px);
-  margin: 5rem 0;
+  margin: 0;
 }
 
 .section-label {
@@ -77,7 +78,12 @@
 .countdown-unit {
   display: grid;
   gap: 0.45rem;
-  padding: 1rem 0;
+  justify-items: center;
+  padding: 1rem 0.35rem;
+}
+
+.countdown-unit + .countdown-unit {
+  border-left: 1px solid #dedfd9;
 }
 
 .countdown-value {
@@ -124,7 +130,7 @@
   }
 
   .launch {
-    margin: 4rem 0;
+    margin: 0;
   }
 
   .site-header,
